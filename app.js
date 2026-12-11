@@ -62,18 +62,13 @@ function renderCards() {
   fx();
 }
 let raf = 0;
+let cur = -1;
 function fx() {
   const cards = [...flow.querySelectorAll('.card')]; if (!cards.length) return;
   const mid = flow.getBoundingClientRect().left + flow.clientWidth / 2;
   let best = 0, bd = 1e9;
-  cards.forEach((c, i) => {
-    const r = c.getBoundingClientRect(), d = (r.left + r.width / 2 - mid) / r.width, a = Math.abs(d);
-    if (a < bd) { bd = a; best = i; }
-    c.style.transform = reduce ? '' : `rotateY(${-d * 32}deg) scale(${1 - Math.min(a, 1.6) * .1})`;
-    c.style.opacity = 1 - Math.min(a, 1.6) * .22;
-    c.style.zIndex = 10 - Math.round(a * 3);
-  });
-  [...$('#cdots').children].forEach((d, i) => d.classList.toggle('on', i === best));
+  cards.forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+  if (best !== cur) { cur = best; [...$('#cdots').children].forEach((d, i) => d.classList.toggle('on', i === best)); }
 }
 flow.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fx); }, { passive: true });
 addEventListener('resize', fx);

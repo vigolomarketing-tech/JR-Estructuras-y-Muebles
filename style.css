@@ -75,18 +75,18 @@ button{font:inherit;cursor:pointer}
 .tile:hover{transform:rotate(-1.2deg)}
 
 /* coverflow */
-.cat{max-width:none;padding-bottom:40px}
-.cat h2,.cat .sub{max-width:1160px;margin-left:auto;margin-right:auto}
-.cflow{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0 40px;perspective:900px;scrollbar-width:none;outline-offset:6px}
+.cat{max-width:none;padding:72px 0 40px}
+.cat h2,.cat .sub{max-width:1160px;margin-left:auto;margin-right:auto;padding:0 20px}
+.cflow{display:flex;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:24px 0 48px;gap:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .cflow::-webkit-scrollbar{display:none}
-.cflow::before,.cflow::after{content:"";flex:0 0 calc(50% - 130px)}
-.card{flex:0 0 260px;scroll-snap-align:center;margin:0 -10px;background:var(--paper);border-radius:46px 14px 46px 14px;overflow:hidden;box-shadow:0 20px 40px -18px rgba(40,25,10,.5);transition:transform .15s,opacity .15s;border:0;text-align:left;padding:0;color:inherit}
+.cflow::before,.cflow::after{content:"";flex:0 0 calc(50% - 144px)}
+.card{flex:0 0 260px;scroll-snap-align:center;margin:0;background:var(--paper);border-radius:46px 14px 46px 14px;overflow:hidden;box-shadow:0 20px 40px -18px rgba(40,25,10,.5);border:0;text-align:left;padding:0;color:inherit}
 .card img{width:100%;aspect-ratio:1/1.1;object-fit:cover}
 .card div{padding:14px 18px 20px}
 .card h3{font-size:21px}
 .card .pr{margin-top:8px;font:800 20px var(--fd);color:var(--pine-d)}
 .card .pr s{font:600 14px var(--fb);color:#9a8c7a;margin-left:6px}
-.card .more{display:inline-block;margin-top:10px;font-weight:800;font-size:14px}
+.card{cursor:pointer}.card .more{display:inline-block;margin-top:10px;font-weight:800;font-size:14px}
 .dots{display:flex;justify-content:center;gap:8px}
 .dots i{width:8px;height:8px;border-radius:4px;background:#cdbfa8;transition:width .25s,background .25s}
 .dots i.on{width:26px;background:var(--pine-d)}
@@ -177,7 +177,7 @@ footer a,.lnk{color:var(--pine)}
   .panel .pimg{border-radius:44px 14px 0 0}
   footer{grid-template-columns:1fr auto;padding-bottom:50px}
   .card{flex-basis:300px}
-  .cflow::before,.cflow::after{flex-basis:calc(50% - 150px)}
+  .cflow::before,.cflow::after{flex-basis:calc(50% - 157px)}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
